@@ -13,6 +13,8 @@ import { ResultOverlay } from '@/components/game/result-overlay'
 import { JoinOverlay, SeatLoadingOverlay, WaitingOverlay } from '@/components/game/room-overlays'
 import { SoundToggle } from '@/components/game/sound-toggle'
 import { WaitingDots } from '@/components/game/waiting-dots'
+import { useAccount } from '@/hooks/use-account'
+import { RANK_POINTS } from '@/lib/ranks'
 import { createClient } from '@/lib/supabase/client'
 import {
   cleanName,
@@ -55,6 +57,7 @@ const EMPTY_BOARD: Cell[] = [null, null, null, null, null, null, null, null, nul
 export function MatchRoom({ code }: { code: string }) {
   const router = useRouter()
   const supabase = useMemo(() => createClient(), [])
+  const { profile, refresh: refreshAccount } = useAccount()
 
   const {
     data: match,
@@ -141,6 +144,7 @@ export function MatchRoom({ code }: { code: string }) {
     if (opponentVotedNow) playNotify()
 
     if (previous.status === 'playing' && match.status === 'won') {
+      if (match.ranked) void refreshAccount()
       if (match.winner === seat) {
         playWin()
         setShowConfetti(true)
@@ -150,6 +154,7 @@ export function MatchRoom({ code }: { code: string }) {
       return
     }
     if (previous.status === 'playing' && match.status === 'draw') {
+      if (match.ranked) void refreshAccount()
       playDraw()
       return
     }
@@ -251,16 +256,18 @@ export function MatchRoom({ code }: { code: string }) {
     async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault()
       if (!identity || busy) return
-      const cleaned = cleanName(name)
+      const cleaned = profile?.username ?? cleanName(name)
       if (!cleaned) {
         setActionError('Add your name before joining the table.')
         playInvalid()
         return
       }
 
-      const nextIdentity = { ...identity, name: cleaned }
-      saveIdentity(nextIdentity)
-      setIdentity(nextIdentity)
+      if (!profile) {
+        const nextIdentity = { ...identity, name: cleaned }
+        saveIdentity(nextIdentity)
+        setIdentity(nextIdentity)
+      }
 
       setBusy('join')
       setActionError(null)
@@ -282,7 +289,7 @@ export function MatchRoom({ code }: { code: string }) {
       setSeat('O')
       void mutate(firstRow<MatchRow>(data), { revalidate: false })
     },
-    [busy, code, identity, mutate, name, supabase],
+    [busy, code, identity, mutate, name, profile, supabase],
   )
 
   const handleRematch = useCallback(async () => {
@@ -491,6 +498,7 @@ export function MatchRoom({ code }: { code: string }) {
                   onSubmit={handleJoin}
                   busy={busy === 'join'}
                   error={actionError}
+                  lockedName={profile?.username ?? null}
                 />
               )}
 
@@ -563,6 +571,12 @@ export function MatchRoom({ code }: { code: string }) {
                   : "You don't have a seat at this table — watching live."
                 : 'Line up three in a row to take the round. Rounds alternate who opens.'}
             </p>
+            {match.ranked && (
+              <p className="mt-3 inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-primary uppercase">
+                Ranked · Win +{RANK_POINTS.win} · Draw +{RANK_POINTS.draw} · Loss −
+                {Math.abs(RANK_POINTS.loss)}
+              </p>
+            )}
           </div>
 
           {myMark === 'X' && match.status === 'waiting' ? (

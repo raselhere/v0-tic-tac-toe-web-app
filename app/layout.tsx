@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { AuthProvider } from '@/components/account/auth-provider'
 import './globals.css'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
@@ -8,9 +9,9 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' })
 
 export const metadata: Metadata = {
-  title: 'Tic-Tac-Toe, live — Online Multiplayer',
+  title: 'Line Three — Ranked Tic-Tac-Toe, Live',
   description:
-    'Create a table, share the six-letter code, and play tic-tac-toe with a friend in real time. No accounts, no installs.',
+    'Climb the tic-tac-toe ladder from Iron to Legend. Queue for ranked Quick Play, challenge a friend with a table code, face the AI, or pass and play offline.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -47,7 +48,7 @@ export default function RootLayout({
       className={`dark bg-background ${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
     >
       <body className="min-h-svh bg-background font-sans text-foreground antialiased">
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         <Analytics />
       </body>
     </html>

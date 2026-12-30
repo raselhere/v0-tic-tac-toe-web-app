@@ -86,6 +86,7 @@ export function JoinOverlay({
   onSubmit,
   busy,
   error,
+  lockedName = null,
 }: {
   hostName: string | null
   name: string
@@ -93,6 +94,7 @@ export function JoinOverlay({
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   busy: boolean
   error: string | null
+  lockedName?: string | null
 }) {
   return (
     <div className={OVERLAY_SHELL}>
@@ -108,23 +110,32 @@ export function JoinOverlay({
           You&apos;ll play O. The host opens the first round.
         </p>
 
-        <div className="mt-4 text-left">
-          <Label
-            htmlFor="join-name"
-            className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase"
-          >
-            Your name
-          </Label>
-          <Input
-            id="join-name"
-            value={name}
-            onChange={(event) => onNameChange(event.target.value)}
-            maxLength={NAME_MAX_LENGTH}
-            autoComplete="nickname"
-            placeholder="e.g. Sam"
-            className="mt-2 h-11 rounded-xl border-border bg-card/80 px-4 text-base"
-          />
-        </div>
+        {lockedName ? (
+          <div className="mt-4 rounded-xl border border-border bg-card/80 px-4 py-3 text-left">
+            <p className="text-[10px] font-medium tracking-[0.22em] text-muted-foreground uppercase">
+              Joining as
+            </p>
+            <p className="mt-0.5 truncate font-display text-base font-semibold">{lockedName}</p>
+          </div>
+        ) : (
+          <div className="mt-4 text-left">
+            <Label
+              htmlFor="join-name"
+              className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase"
+            >
+              Your name
+            </Label>
+            <Input
+              id="join-name"
+              value={name}
+              onChange={(event) => onNameChange(event.target.value)}
+              maxLength={NAME_MAX_LENGTH}
+              autoComplete="nickname"
+              placeholder="e.g. Sam"
+              className="mt-2 h-11 rounded-xl border-border bg-card/80 px-4 text-base"
+            />
+          </div>
+        )}
 
         {error && (
           <p role="alert" className="mt-2 text-left text-sm text-destructive">

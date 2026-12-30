@@ -9,6 +9,7 @@ interface PlayerCardProps {
   isTurn: boolean
   isYou: boolean
   waitingLabel?: string
+  subtitle?: string
 }
 
 export function PlayerCard({
@@ -18,6 +19,7 @@ export function PlayerCard({
   isTurn,
   isYou,
   waitingLabel = 'Open seat',
+  subtitle,
 }: PlayerCardProps) {
   const accent = mark === 'X' ? 'var(--mark-x)' : 'var(--mark-o)'
 
@@ -47,7 +49,7 @@ export function PlayerCard({
           {name ?? waitingLabel}
         </p>
         <p className="truncate text-xs text-muted-foreground">
-          {isYou ? 'You' : name ? 'Opponent' : 'Waiting to join'}
+          {subtitle ?? (isYou ? 'You' : name ? 'Opponent' : 'Waiting to join')}
         </p>
       </div>
 

@@ -5,6 +5,7 @@ import { ArrowLeft, Loader2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { MarkGlyph } from '@/components/game/mark-glyph'
 import { WaitingDots } from '@/components/game/waiting-dots'
+import { RANK_POINTS } from '@/lib/ranks'
 import { cn } from '@/lib/utils'
 import type { Mark, MatchRow } from '@/lib/game'
 
@@ -71,6 +72,16 @@ export function ResultOverlay({
           {headline}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">{subline}</p>
+
+        {match.ranked && myMark && (
+          <p className="mt-2.5 inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] tracking-wider text-primary">
+            {isDraw
+              ? `Draw · +${RANK_POINTS.draw} rank points`
+              : iWon
+                ? `Win · +${RANK_POINTS.win} rank points`
+                : `Loss · −${Math.abs(RANK_POINTS.loss)} rank points`}
+          </p>
+        )}
 
         <div className="mt-4 flex items-center justify-center gap-3 rounded-2xl border border-border bg-background/50 px-4 py-2.5 font-display text-sm font-semibold">
           <span className="max-w-[92px] truncate text-mark-x">{match.x_name ?? 'Player'}</span>

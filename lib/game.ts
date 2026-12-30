@@ -17,6 +17,7 @@ export interface MatchRow {
   o_name: string | null
   rematch_x: boolean
   rematch_o: boolean
+  ranked: boolean
   created_at: string
   updated_at: string
 }
@@ -29,7 +30,7 @@ export interface OpenMatch {
 }
 
 export const MATCH_COLUMNS =
-  'id, code, board, turn, status, winner, winning_line, round, score_x, score_o, x_name, o_name, rematch_x, rematch_o, created_at, updated_at'
+  'id, code, board, turn, status, winner, winning_line, round, score_x, score_o, x_name, o_name, rematch_x, rematch_o, ranked, created_at, updated_at'
 
 export const NAME_MAX_LENGTH = 20
 export const ROOM_CODE_LENGTH = 6

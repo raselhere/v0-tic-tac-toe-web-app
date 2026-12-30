@@ -188,6 +188,45 @@
   }
 }
 
+/* Rank tier tones: each rank emblem tints itself via --rank */
+.rank-tone {
+  --rank: oklch(0.71 0.024 260);
+}
+.rank-tone[data-rank='iron'] {
+  --rank: oklch(0.64 0.028 258);
+}
+.rank-tone[data-rank='bronze'] {
+  --rank: oklch(0.68 0.115 55);
+}
+.rank-tone[data-rank='silver'] {
+  --rank: oklch(0.85 0.022 250);
+}
+.rank-tone[data-rank='gold'] {
+  --rank: oklch(0.85 0.14 92);
+}
+.rank-tone[data-rank='platinum'] {
+  --rank: oklch(0.82 0.1 198);
+}
+.rank-tone[data-rank='diamond'] {
+  --rank: oklch(0.8 0.12 240);
+}
+.rank-tone[data-rank='master'] {
+  --rank: oklch(0.74 0.15 305);
+}
+.rank-tone[data-rank='legend'] {
+  --rank: oklch(0.8 0.15 30);
+}
+
+/* Quick Play radar sweep */
+.search-sweep {
+  animation: search-sweep 2.4s linear infinite;
+}
+@keyframes search-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Confetti animation */
 @keyframes confetti-fall {
   0% {
@@ -211,7 +250,8 @@
   .turn-pulse-x,
   .turn-pulse-o,
   .waiting-dot,
-  .animate-confetti {
+  .animate-confetti,
+  .search-sweep {
     animation: none;
   }
   .mark-stroke,
